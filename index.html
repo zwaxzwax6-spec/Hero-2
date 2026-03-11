@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Era of Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    :root {
+      --edge-padding: 40px;
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --edge-padding: 20px;
+      }
+    }
+
+    /* ══════════════════════════════════
+       HERO SECTION
+    ══════════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      background-color: #21346e;
+      font-family: 'Rubik', sans-serif;
+    }
+
+    /* ── Background Video ── */
+    .hero-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+
+    .hero-video.loaded {
+      opacity: 1;
+    }
+
+    /* ── Overlay ── */
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      background: linear-gradient(
+        180deg,
+        rgba(33, 52, 110, 0.45) 0%,
+        rgba(33, 52, 110, 0.2) 40%,
+        rgba(33, 52, 110, 0.55) 100%
+      );
+    }
+
+    /* ══════════════════════════════════
+       NAVBAR
+    ══════════════════════════════════ */
+    .navbar {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px var(--edge-padding);
+      opacity: 0;
+      animation: navFadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: 0.05s;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: white;
+    }
+
+    .nav-logo-icon {
+      width: 28px;
+      height: 28px;
+      border: 2px solid rgba(255,255,255,0.7);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-logo-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .nav-logo-text {
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border: 1.5px solid #1a1e2a;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #161a20;
+      font-family: 'Rubik', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .nav-contact-btn:hover {
+      background: #f0f0f0;
+    }
+
+    /* ══════════════════════════════════
+       HERO CONTENT
+    ══════════════════════════════════ */
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      padding: 6rem var(--edge-padding) 0;
+    }
+
+    @media (min-width: 768px) {
+      .hero-content {
+        padding-top: 8rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-content {
+        padding-top: 9rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-content {
+        padding-top: 4rem;
+      }
+    }
+
+    /* ── Headline ── */
+    .hero-headline {
+      user-select: none;
+      max-width: 650px;
+    }
+
+    .hero-line {
+      display: block;
+      color: #ffffff;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -3px;
+      font-size: clamp(3rem, 8vw, 90px);
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    @media (min-width: 1024px) {
+      .hero-line {
+        font-size: 90px;
+        letter-spacing: -4px;
+      }
+    }
+
+    .hero-line.visible {
+      animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-line:nth-child(1).visible { animation-delay: 0.15s; }
+    .hero-line:nth-child(2).visible { animation-delay: 0.35s; }
+    .hero-line:nth-child(3).visible { animation-delay: 0.55s; }
+
+    /* ── CTA Button ── */
+    .cta-wrapper {
+      margin-top: 2.2rem;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .cta-wrapper.visible {
+      animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: 0.8s;
+    }
+
+    .cta-btn {
+      position: relative;
+      width: 184px;
+      height: 65px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      outline: none;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cta-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .cta-btn:active {
+      transform: scale(0.95);
+    }
+
+    .cta-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .cta-btn:hover .cta-svg path {
+      filter: drop-shadow(0 4px 16px rgba(255, 255, 255, 0.25));
+    }
+
+    .cta-text {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      text-transform: uppercase;
+      color: #161a20;
+      letter-spacing: 0.5px;
+    }
+
+    /* ══════════════════════════════════
+       BOTTOM-LEFT CARD
+    ══════════════════════════════════ */
+    .bottom-card {
+      position: absolute;
+      z-index: 15;
+      bottom: 40px;
+      left: var(--edge-padding);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 24px 28px;
+      max-width: 260px;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    @media (max-width: 768px) {
+      .bottom-card {
+        left: var(--edge-padding);
+        right: var(--edge-padding);
+        max-width: none;
+      }
+    }
+
+    .bottom-card.visible {
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: 1.1s;
+    }
+
+    .card-year {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.55);
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-family: 'Rubik', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .card-title em {
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.55;
+      font-weight: 400;
+    }
+
+    /* ══════════════════════════════════
+       ANIMATIONS
+    ══════════════════════════════════ */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes navFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+
+    <!-- Background Video -->
+    <video
+      class="hero-video"
+      id="heroVideo"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="auto"
+    >
+      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260206_044704_dd33cb15-c23f-4cfc-aa09-a0465d4dcb54.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Overlay -->
+    <div class="hero-overlay"></div>
+
+    <!-- ═══ NAVBAR ═══ -->
+    <nav class="navbar">
+      <div class="nav-left">
+        <a href="#" class="nav-logo">
+          <div class="nav-logo-icon">
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1" y="1" width="6" height="6" rx="1.5" fill="white"/>
+              <rect x="9" y="1" width="6" height="6" rx="1.5" fill="white" opacity="0.5"/>
+              <rect x="1" y="9" width="6" height="6" rx="1.5" fill="white" opacity="0.5"/>
+              <rect x="9" y="9" width="6" height="6" rx="1.5" fill="white"/>
+            </svg>
+          </div>
+          <span class="nav-logo-text">L&IPSM</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <a href="#" class="nav-contact-btn">Contact Us</a>
+    </nav>
+
+    <!-- ═══ HERO CONTENT ═══ -->
+    <div class="hero-content">
+      <h1 class="hero-headline">
+        <span class="hero-line">New Era</span>
+        <span class="hero-line">Of Design</span>
+        <span class="hero-line">Starts Now</span>
+      </h1>
+      <div class="cta-wrapper">
+        <button class="cta-btn" aria-label="Get Started">
+          <svg class="cta-svg" viewBox="0 0 184 65" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M0 12C0 5.37258 5.37258 0 12 0H172C178.627 0 184 5.37258 184 12V53C184 59.6274 178.627 65 172 65H12C5.37258 65 0 59.6274 0 53V12Z" fill="white"/>
+          </svg>
+          <span class="cta-text">Get Started</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ BOTTOM-LEFT CARD ═══ -->
+    <div class="bottom-card" id="bottomCard">
+      <span class="card-year">〔 2025 〕</span>
+      <div class="card-title">Taught by <em>Industry</em><br/>Professionals</div>
+      <p class="card-desc">Get mentorship and instruction from<br/>top tech software engineers.</p>
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      var video = document.getElementById('heroVideo');
+
+      function showVideo() {
+        if (!video.classList.contains('loaded')) {
+          video.classList.add('loaded');
+        }
+      }
+
+      video.addEventListener('loadeddata', showVideo);
+      video.addEventListener('canplay', showVideo);
+      video.addEventListener('playing', showVideo);
+
+      if (video.readyState >= 3) {
+        showVideo();
+      }
+
+      setTimeout(showVideo, 3000);
+
+      var playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(function() {
+          video.currentTime = 0;
+          showVideo();
+        });
+      }
+
+      requestAnimationFrame(function() {
+        setTimeout(function() {
+          document.querySelectorAll('.hero-line').forEach(function(el) {
+            el.classList.add('visible');
+          });
+          document.querySelector('.cta-wrapper').classList.add('visible');
+          document.getElementById('bottomCard').classList.add('visible');
+        }, 100);
+      });
+    })();
+  </script>
+</body>
+</html>
